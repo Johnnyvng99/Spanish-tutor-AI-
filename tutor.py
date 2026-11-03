@@ -5,7 +5,7 @@
 # Key: AQ.Ab8RN6LfHZa-T4abZdM4CYI_bCAp3iiiT9_Ibtl_VCO5lAVyfQ
 # set the env, paste this before launching program,  make sure to cd to where the save is 
 # $env:GEMINI_API_KEY="AQ.Ab8RN6LfHZa-T4abZdM4CYI_bCAp3iiiT9_Ibtl_VCO5lAVyfQ"
-
+# testing
 # ============================================================
 
 import os
