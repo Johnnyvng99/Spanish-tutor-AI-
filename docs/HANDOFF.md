@@ -34,7 +34,9 @@ were often overloaded (503 "high demand", 500, 504) and took 15-30 s when they d
 - The **eval harness never falls back** (`--model` picks one), and each reply records the model that wrote it.
 - 🔶 **Team decision:** which model should be used for the research runs? Flash-lite is fast but is a smaller model (one guided reply gave the answer away). Flash may give better feedback when it isn't overloaded. Either way, keep the model fixed across prompt versions.
 
-Not yet tested: the mic in a real browser (only the ASR function was tested, with generated audio).
+**Browser mic test (2026-11-13, Eric):** ✅ recording in the browser works end to end, and
+the transcript keeps the learner's errors. The week-of-11/15 goal (working voice
+conversation for 1 scenario) is met.
 
 ## How the code fits together
 
@@ -76,7 +78,7 @@ UI items from the meeting notes that are still open:
 ## Suggested next steps (rough priority)
 
 1. **Rotate the old Gemini key.** It was committed in `tutor.py` and is still in git history. Revoke it in Google AI Studio.
-2. **Live test with a real key** and fix anything that comes up (model name, latency, audio format from the mic).
+2. ~~Live test with a real key~~ Done 2026-11-13: chat, ASR and browser mic all work (see top of this file).
 3. **Real test cases**: replace the placeholder cases in `eval/test_cases.json` with the teachers' beginner sentences (Ruben). Then run the v1 baseline (3 runs per case, both modes) and score it.
 4. **Prompt v2+**: write it based on the baseline's failure categories (add to `PROMPT_VERSIONS` in `tutor/prompts.py`, and never edit v1).
 5. **Structured feedback for stats**: e.g. a second cheap Gemini call per turn (or a JSON response) that tags `{error: bool, category, corrected}`. That powers the stats page and could automate part of the eval scoring.
