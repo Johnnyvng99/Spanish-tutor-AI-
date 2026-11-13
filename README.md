@@ -9,6 +9,7 @@ You can type or speak. Speech is transcribed by Gemini, and Lucía's replies are
 read aloud with a Mexican Spanish voice.
 
 **New to the project? Read [`docs/HANDOFF.md`](docs/HANDOFF.md) first.**
+Why Streamlit and not Bluehost? See [`docs/TECH_CHOICES.md`](docs/TECH_CHOICES.md).
 
 ## Quick start (Windows / PowerShell)
 

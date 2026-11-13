@@ -41,7 +41,7 @@ app.py / cli.py / eval/run_eval.py      <- frontends (only call TutorSession)
 
 ## Frontend (for whoever takes the UI)
 
-`app.py` is **intentionally bare**: plain Streamlit chat bubbles, a sidebar for settings, and nothing custom. Restyle it or replace it as you like. The contract is:
+`app.py` is **intentionally bare**: plain Streamlit chat bubbles, a sidebar for settings, and nothing custom. Restyle it or replace it as you like. For example, you could swap it for FastAPI plus a custom HTML/JS frontend; see `docs/TECH_CHOICES.md` for the tradeoffs. The contract is:
 
 ```python
 from tutor.session import TutorSession

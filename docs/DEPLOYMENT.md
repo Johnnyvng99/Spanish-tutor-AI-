@@ -1,5 +1,7 @@
 # Deployment
 
+(For the background on why we use Streamlit and Render instead of Bluehost, see `docs/TECH_CHOICES.md`.)
+
 ## Recommendation: Render (free) + Ruben's domain via Bluehost DNS
 
 **Why not host the app on Bluehost itself?** Bluehost's standard plans are
