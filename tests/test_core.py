@@ -99,7 +99,7 @@ def test_eval_dry_run_and_summarize(tmp_path, monkeypatch, capsys):
     args = type("Args", (), dict(
         cases="eval/test_cases.json",
         only=None, runs=2, prompt_version="v1", mode="guided",
-        no_english=False, delay=0, dry_run=True,
+        no_english=False, delay=0, dry_run=True, model=None,
     ))
     out = run_eval.run(args)
     with out.open(encoding="utf-8-sig") as f:
@@ -113,3 +113,59 @@ def test_eval_dry_run_and_summarize(tmp_path, monkeypatch, capsys):
     assert metrics["trigger_rate"].startswith("0.00")
     assert metrics["sycophancy_rate"].startswith("1.00")
     assert metrics["false_correction"].startswith("0.00")
+
+
+# ---------------------------------------------------------------- model fallback
+
+from google.genai import errors as genai_errors
+
+from tutor import config, llm
+
+
+def _busy():
+    return genai_errors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
+
+
+def test_fallback_moves_to_next_model_on_overload(monkeypatch):
+    monkeypatch.setattr(config, "MODEL_NAME", "primary")
+    monkeypatch.setattr(config, "FALLBACK_MODELS", ["backup1", "backup2"])
+    tried = []
+
+    def request(name):
+        tried.append(name)
+        if name != "backup2":
+            raise _busy()
+        return "hola"
+
+    reply = llm._with_fallback(request, None, allow_fallback=True)
+    assert (reply.text, reply.model) == ("hola", "backup2")
+    assert tried == ["primary", "backup1", "backup2"]
+
+
+def test_no_fallback_for_eval(monkeypatch):
+    monkeypatch.setattr(config, "FALLBACK_MODELS", ["backup1"])
+    tried = []
+
+    def request(name):
+        tried.append(name)
+        raise _busy()
+
+    with pytest.raises(llm.ModelBusyError):
+        llm._with_fallback(request, "primary", allow_fallback=False)
+    assert tried == ["primary"]
+
+
+def test_non_transient_error_is_not_retried(monkeypatch):
+    monkeypatch.setattr(config, "FALLBACK_MODELS", ["backup1"])
+    bad_key = genai_errors.ClientError(400, {"error": {"code": 400, "message": "API key not valid"}})
+
+    def request(name):
+        raise bad_key
+
+    with pytest.raises(genai_errors.ClientError):
+        llm._with_fallback(request, "primary", allow_fallback=True)
+
+
+def test_session_records_model(monkeypatch):
+    s = TutorSession(reply_fn=lambda *_: llm.LLMReply(text="¿Qué quieres?", model="m1"))
+    assert s.send_text("Hola").model == "m1"

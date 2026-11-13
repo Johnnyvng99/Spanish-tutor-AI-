@@ -26,6 +26,14 @@ verbatim). Early observations for the eval (one run each, not data yet):
 - Direct mode asked two questions in one reply, and one reply took 23 s (another took 2.5 s). Watch latency.
 - Replies sometimes use Markdown `**bold**`. The app renders it fine.
 
+**Model change (same day):** in the first real app test, the reply failed with
+`504 DEADLINE_EXCEEDED`. In testing, the Flash models (`gemini-3.6/3.7/3.8-flash`)
+were often overloaded (503 "high demand", 500, 504) and took 15-30 s when they did answer.
+- The default model is now **`gemini-3.5-flash-lite`**: about 1.5-2 s per reply, and it keeps learner errors in ASR.
+- If a model returns 429/500/503/504 or times out (20 s), the **app** automatically tries `config.FALLBACK_MODELS`. If all of them fail, the app shows a "servers are busy, send again" message.
+- The **eval harness never falls back** (`--model` picks one), and each reply records the model that wrote it.
+- 🔶 **Team decision:** which model should be used for the research runs? Flash-lite is fast but is a smaller model (one guided reply gave the answer away). Flash may give better feedback when it isn't overloaded. Either way, keep the model fixed across prompt versions.
+
 Not yet tested: the mic in a real browser (only the ASR function was tested, with generated audio).
 
 ## How the code fits together

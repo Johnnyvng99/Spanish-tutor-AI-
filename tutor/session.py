@@ -28,9 +28,10 @@ from .prompts import build_system_prompt
 from .scenarios import DEFAULT_SCENARIO_ID, SCENARIOS
 from .speech import split_reply
 
-# Signature of the function that produces a tutor reply. Swappable so tests
-# and the eval harness can use a fake model.
-ReplyFn = Callable[[str, list[dict]], str]
+# Signature of the function that produces a tutor reply: (system_prompt,
+# history) -> LLMReply (or a plain str). Swappable so tests and the eval
+# harness can use a fake model or turn off model fallback.
+ReplyFn = Callable[[str, list[dict]], "llm.LLMReply | str"]
 
 # Gemini expects the conversation to start with a user turn, so we put this
 # placeholder before the tutor's scripted greeting.
@@ -44,6 +45,7 @@ class Message:
     spanish: str = ""    # tutor only: the Spanish part (what gets spoken)
     english: str = ""    # tutor only: the translation, if any
     source: str = "typed"  # learner: "typed" or "voice"; tutor: "model" or "script"
+    model: str = ""      # tutor only: which Gemini model wrote this reply
     created_at: float = field(default_factory=time.time)
 
 
@@ -106,7 +108,9 @@ class TutorSession:
             # and the UI can let them retry.
             self.messages.pop()
             raise
-        reply = self._make_tutor_message(raw, source="model")
+        if isinstance(raw, str):  # fake models in tests may return plain text
+            raw = llm.LLMReply(text=raw, model="unknown")
+        reply = self._make_tutor_message(raw.text, source="model", model=raw.model)
         self.messages.append(reply)
         return reply
 
@@ -157,6 +161,7 @@ class TutorSession:
         return self._make_tutor_message(text, source="script")
 
     @staticmethod
-    def _make_tutor_message(raw: str, source: str) -> Message:
+    def _make_tutor_message(raw: str, source: str, model: str = "") -> Message:
         spanish, english = split_reply(raw)
-        return Message(role="tutor", text=raw, spanish=spanish or raw, english=english, source=source)
+        return Message(role="tutor", text=raw, spanish=spanish or raw, english=english,
+                       source=source, model=model)

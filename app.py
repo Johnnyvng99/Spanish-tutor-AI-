@@ -10,7 +10,7 @@ Run:  streamlit run app.py
 import streamlit as st
 
 from tutor import config
-from tutor.llm import MissingApiKeyError
+from tutor.llm import MissingApiKeyError, ModelBusyError
 from tutor.prompts import CORRECTION_MODES
 from tutor.scenarios import SCENARIOS
 from tutor.session import SessionOverError, TutorSession
@@ -115,6 +115,12 @@ if user_input:
         st.session_state.autoplay_index = len(session.messages) - 1
     except MissingApiKeyError as e:
         st.error(str(e))
+    except ModelBusyError:
+        st.warning(
+            f"{session.persona.name} couldn't answer: Google's AI servers are busy right now. "
+            "Your message wasn't sent. Please wait a few seconds and send it again."
+        )
+        st.stop()
     except SessionOverError:
         pass  # handled on the rerun below
     except Exception as e:

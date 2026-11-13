@@ -17,9 +17,10 @@ import csv
 import json
 import time
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
-from tutor import config
+from tutor import config, llm
 from tutor.prompts import CORRECTION_MODES, PROMPT_VERSIONS
 from tutor.session import TutorSession
 
@@ -63,6 +64,7 @@ def run(args) -> Path:
     out_dir.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     tag = "dryrun_" if args.dry_run else ""
+    args.model = args.model or config.MODEL_NAME
     out_path = out_dir / f"{tag}{args.prompt_version}_{args.mode}_{stamp}.csv"
 
     total = len(cases) * args.runs
@@ -80,22 +82,24 @@ def run(args) -> Path:
                     show_english=not args.no_english,
                     prompt_version=args.prompt_version,
                     time_limit_seconds=None,
-                    reply_fn=fake_reply if args.dry_run else None,
+                    # No fallback: every reply must come from the same model.
+                    reply_fn=fake_reply if args.dry_run else partial(
+                        llm.generate_reply, model=args.model, allow_fallback=False),
                 )
                 turns = case["learner_turns"]
                 for i, learner_text in enumerate(turns):
                     try:
                         reply = session.send_text(learner_text)
-                        reply_text, spanish = reply.text, reply.spanish
+                        reply_text, spanish, model_used = reply.text, reply.spanish, reply.model
                     except Exception as e:
-                        reply_text, spanish = f"[ERROR] {e}", ""
+                        reply_text, spanish, model_used = f"[ERROR] {e}", "", args.model
                     # For "single" cases only the last turn is scored;
                     # for "guided_followup" every turn is scored.
                     is_target = case["type"] == "guided_followup" or i == len(turns) - 1
                     writer.writerow({
                         "prompt_version": args.prompt_version,
                         "mode": args.mode,
-                        "model": "fake" if args.dry_run else config.MODEL_NAME,
+                        "model": "fake" if args.dry_run else model_used,
                         "case_id": case["id"],
                         "category": case["category"],
                         "case_type": case["type"],
@@ -123,6 +127,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--prompt-version", choices=list(PROMPT_VERSIONS), default="v1")
     p.add_argument("--mode", choices=CORRECTION_MODES, default="guided")
+    p.add_argument("--model", default=None, help=f"Gemini model (default {config.MODEL_NAME}); never falls back")
     p.add_argument("--runs", type=int, default=3, help="Runs per case (LLM output varies)")
     p.add_argument("--cases", default=str(HERE / "test_cases.json"))
     p.add_argument("--only", nargs="*", help="Only run these case ids")
