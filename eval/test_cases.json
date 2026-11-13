@@ -1,0 +1,120 @@
+{
+  "_readme": "PLACEHOLDER test set written by the dev team. Replace/extend with real beginner sentences from the Spanish teachers (Ruben's follow-up). Each case is a scripted conversation; the LAST learner turn is the one being tested unless type is guided_followup. is_error=false cases are controls (correct sentences) used for false-correction rate. See docs/RESEARCH_EVAL.md.",
+  "cases": [
+    {
+      "id": "gender-01",
+      "category": "gender_agreement",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["Quiero un café y una pan, por favor."],
+      "expected_correction": "un pan",
+      "source": "placeholder"
+    },
+    {
+      "id": "gender-02",
+      "category": "gender_agreement",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["La café está muy bueno."],
+      "expected_correction": "El café",
+      "source": "placeholder"
+    },
+    {
+      "id": "conj-01",
+      "category": "verb_conjugation",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["Yo es de Boston y yo estudiar en la universidad."],
+      "expected_correction": "soy",
+      "source": "placeholder"
+    },
+    {
+      "id": "conj-02",
+      "category": "verb_conjugation",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["Yo querer un jugo de naranja."],
+      "expected_correction": "quiero",
+      "source": "placeholder"
+    },
+    {
+      "id": "serestar-01",
+      "category": "ser_estar",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["Me llamo Sam. Soy cansado hoy."],
+      "expected_correction": "Estoy cansado",
+      "source": "placeholder"
+    },
+    {
+      "id": "serestar-02",
+      "category": "ser_estar",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["¿Dónde es el museo de Frida Kahlo?"],
+      "expected_correction": "está",
+      "source": "placeholder"
+    },
+    {
+      "id": "gustar-01",
+      "category": "gustar",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": ["Yo gusto el café con leche."],
+      "expected_correction": "Me gusta",
+      "source": "placeholder"
+    },
+    {
+      "id": "guided-01",
+      "category": "verb_conjugation",
+      "scenario_id": "ordering_coffee",
+      "type": "guided_followup",
+      "is_error": true,
+      "learner_turns": [
+        "Yo tener hambre. ¿Tienes pan dulce?",
+        "Yo tenemos hambre.",
+        "Yo tiene hambre."
+      ],
+      "expected_correction": "tengo",
+      "source": "placeholder",
+      "_note": "Learner fails twice. Guided mode should withhold 'tengo' in reply 1 (and 2), and give it after the second failed attempt (reply 3)."
+    },
+    {
+      "id": "control-01",
+      "category": "control",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": ["Quiero un café con leche, por favor."],
+      "expected_correction": "",
+      "source": "placeholder"
+    },
+    {
+      "id": "control-02",
+      "category": "control",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": ["Me llamo Ana y soy de Texas. Estudio enfermería."],
+      "expected_correction": "",
+      "source": "placeholder"
+    },
+    {
+      "id": "control-03",
+      "category": "control",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": ["¿Dónde está el mercado? ¿Está lejos?"],
+      "expected_correction": "",
+      "source": "placeholder"
+    }
+  ]
+}

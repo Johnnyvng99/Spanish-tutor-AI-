@@ -1,0 +1,14 @@
+# Render "Blueprint" (free tier). In Render: New > Blueprint > pick this repo.
+# Then set GEMINI_API_KEY in the service's Environment tab (never commit it).
+services:
+  - type: web
+    name: spanish-tutor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: GEMINI_API_KEY
+        sync: false

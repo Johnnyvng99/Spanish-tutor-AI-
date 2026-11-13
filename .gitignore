@@ -1,1 +1,15 @@
 venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# secrets
+.env
+.streamlit/secrets.toml
+
+# local data: saved app conversations (may contain user speech transcripts)
+data/
+
+# eval: real results ARE committed (they're research data); dry runs are not
+eval/results/dryrun_*
