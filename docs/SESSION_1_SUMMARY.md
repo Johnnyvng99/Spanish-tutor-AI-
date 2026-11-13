@@ -4,7 +4,7 @@ _Eric, 2026-11-13_
 
 Hi Johnny and Ruben,
 
-I had my first coding session on the tutor today. All the code work and this summary are on the branch **`eric/session-1-summary`**. Please review it and we can merge it into `main`.
+I had my first coding session on the tutor today. All the code work and this summary are on the branch **`eric/session-1`**. Please review it and we can merge it into `main`.
 
 Start with **`docs/HANDOFF.md`**. It covers the current status, how the code fits together and how to run it.
 

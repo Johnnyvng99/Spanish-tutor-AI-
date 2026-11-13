@@ -4,7 +4,7 @@ _Last updated: 2026-11-13 (Eric, coding session 1)_
 
 ## Where things stand
 
-Done in session 1 (branch `eric/session-1-summary`):
+Done in session 1 (branch `eric/session-1`):
 
 - [x] Restructured Johnny's `tutor.py` prototype into a `tutor/` package with no UI code in it
 - [x] **Persona moved to Mexico City** (meeting notes: one persona, Mexican Spanish). Lucía Hernández, barista at Café La Jacaranda in Coyoacán
