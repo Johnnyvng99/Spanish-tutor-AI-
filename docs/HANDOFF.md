@@ -18,10 +18,15 @@ Done in session 1 (branch `eric/streamlit-voice-app`):
 - [x] Offline tests (`python -m pytest`), Render deploy config, these docs
 - [x] Removed the hard-coded API key from the code (keys now go in `.env`, which is git-ignored)
 
-Not yet verified: **the app has not been run against the live Gemini API this
-session** (I didn't have a usable key in the environment). All logic was tested with a fake model.
-First thing to do: add your key to `.env`, run `python cli.py`, then `streamlit run app.py` and try the mic.
-If the model name `gemini-3.6-flash` errors, change `TUTOR_MODEL` in `.env`.
+**Live smoke test (2026-11-13, `gemini-3.6-flash`, prompt v1):** chat works in both
+modes, and ASR kept the learner's errors ("Yo es de Boston y yo querer un café." came back
+verbatim). Early observations for the eval (one run each, not data yet):
+- Both modes opened an error turn with **"¡Muy bien!"**. That's the sycophancy pattern we're studying, and a likely target for prompt v2.
+- Guided mode offered "¿una pan o un pan?" as a choice, which arguably gives the answer away.
+- Direct mode asked two questions in one reply, and one reply took 23 s (another took 2.5 s). Watch latency.
+- Replies sometimes use Markdown `**bold**`. The app renders it fine.
+
+Not yet tested: the mic in a real browser (only the ASR function was tested, with generated audio).
 
 ## How the code fits together
 
