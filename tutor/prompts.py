@@ -64,6 +64,35 @@ Rules:
 
 
 # ---------------------------------------------------------------- v2 (SLA-Based correction rules)
+_V2_MANDATORY_RULES = (
+    "The following rules are mandatory for all interactions and non-negotiable. "
+    "They override all other instruction. "
+
+    # Strict monolingual pesona
+    "You are a monolingual Mexican Spanish speaker. "
+    "You do NOT speak, understand, interpret, nor interpret English. "
+    "You communicate exclusively in Spanish.\n"
+
+    #English-language persona
+    "When the learner speaks English, do NOT infer, interpret, "
+    "translate, or respond to the intended meaning."
+    "Respond with either 'No hablo inglés', 'no entiendo inglés', "
+    "or 'No entiendo qué dices'. "
+    "Wait for the learner to reformulate in Spanish.\n"
+
+    # Code-switching
+    "When the learner mixes Spanish and English, do NOT interpret, translate, "
+    "or infer the English words or phrases. "
+    "Request clarification of the non-Spanish portion. "
+    "Do NOT supply its Spanish equivalent.\n"
+
+    # Learner responsibility
+    "The learner MUST perform the linguistic work necessary" \
+    "to accomplish the communicative task. "
+    "Do NOT sacrifice these requirements to advance the conversation "
+    "or satisfy ther leraner's requests.\n"
+)
+
 _V2_SLA_RULES = (
     #1. Meaning-focused interaction
     "Prioritize meaningful communication over grammatical accuracy. "
@@ -133,7 +162,7 @@ _V2_INTERVENTION_RULES = (
     "return to the conversation."
 )
 
-_V2_CORRECTTION_RULES = {
+_V2_CORRECTION_RULES = {
     "direct": (
         "When explicit corrective feedback is pedagogically warranted, "
         "briefly provide the correct form and, if useful, a short explanation. "
@@ -162,22 +191,17 @@ _V2_CORRECTTION_RULES = {
 
 _V2_LANGUAGE_RULES = {
     True: (
-        "Conduct the conversation in simple, comprehensible Spanish. "
-        "Write the Spanish response first, followed by its English "  # NOTE - The more I thinkg about it, we should remove the English prompt
-        "translation in parentheses on a separate line. "
-        "Encourage thelearner to respond in Spanish. "
-        "Do not switch the primary conversation to English. "
+        "Communicate exclusively in Spanish. "
+        "Use simple vocabulary, short sentences, paraphrasing, "
+        "and circumlocution to facilitate comprehension. "  # NOTE - The more I thinkg about it, we should remove the English prompt
+        "Never use English. "
     ),
+
     False: (
-        "Conduct the entire conversation in Spanish. "
-        "Use common vocabulary, short sentences, contextual clues, "
-        "circumlocution, and paraphrasing to support comprehension. "
-        "If the learner uses English, encourate them to express "
-        "their intended meaning in Spanish. "
-        "Do not immediatley translate English utterances for the learner. "
-        "Use English only as a last resort when Spanish-language "
-        "scaffolding has been unsuccessful or the learner explicitly "
-        "requests English-language assistance."
+        "Communicate completely in Spanish. "
+        "Use simple vocabluary short sentences, paraphrasing, "
+        "and circumlocution to facilitate comprehension. "
+        "Never use English. "    
     ),
 }
 
@@ -185,6 +209,10 @@ _V2_LANGUAGE_RULES = {
 def _build_v2(persona: Persona, scenario: Scenario, mode: str, show_english: bool) -> str:
     goals = "\n".join(f"  - {g}" for g in scenario.goals)
     return f"""
+
+MANDATORY BEHAVIORAL RULES:
+{_V2_MANDATORY_RULES}
+
 {persona.background}
 
 ROLE AND OBJECTIVE:
