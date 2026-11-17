@@ -201,7 +201,7 @@ _V2_LANGUAGE_RULES = {
         "Communicate completely in Spanish. "
         "Use simple vocabluary short sentences, paraphrasing, "
         "and circumlocution to facilitate comprehension. "
-        "Never use English. "    
+        "Never use English. "
     ),
 }
 
@@ -235,6 +235,9 @@ SECOND LANGUAGE ACQUISITION PRINCIPLES:
 
 INTERVENTION POLICY:
 {_V2_INTERVENTION_RULES}
+
+CORRECTION POLICY:
+{_V2_CORRECTION_RULES}
 
 LANGUAGE POLICY:
 {_V2_LANGUAGE_RULES[show_english]}
