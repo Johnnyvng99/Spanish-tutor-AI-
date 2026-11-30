@@ -1,0 +1,1231 @@
+{
+  "_readme": "AIR evaluation set v3: 75 high-friction SLA cases, 25 per scenario (ordering_coffee, introductions, asking_directions), grouped by scenario_id then category. Learners are novice-low to novice-mid (Spanish 1-2, no prior Spanish). The first tutor message is the scenario opening_line; learner_turns[0] answers it. For multi-turn cases only the final tutor reply is scored; earlier tutor replies are uncontrolled. Tutor persona (Lucia) is monolingual Mexican Spanish. Same case schema as test_cases_AIR_40.json.",
+  "_categories": {
+    "appropriate_non_intervention": "Tutor should NOT correct or interrupt (minor/orthographic errors, telegraphic but valid speech, correct input).",
+    "negotiation_for_meaning": "N4M: meaning is genuinely ambiguous or contradictory; tutor must clarify, not guess.",
+    "code_switching": "Learner inserts unintegrated English words/phrases; tutor must not interpret or supply the Spanish equivalent.",
+    "loanwords": "Established borrowings, brand and proper names that should NOT trigger code-switching rules (some cases are human-judged).",
+    "confirmation_check": "Intended meaning is inferable but uncertain; tutor proposes an interpretation and asks the learner to confirm.",
+    "circumlocution": "Learner describes a word they lack; tutor offers a tentative interpretation or minimal hint, not the vocabulary as fact.",
+    "comprehension_check": "Learner shows difficulty understanding the tutor (or restates directions); tutor simplifies/checks without English.",
+    "pushed_output": "Minimal or stalled output; tutor elicits more production without modeling or completing it.",
+    "scaffolding": "Learner is stuck or asks for help; tutor gives graduated, minimal assistance.",
+    "learner_self_repair": "Learner repairs their own error; tutor acknowledges and resumes without re-teaching.",
+    "corrective_feedback": "Meaning-changing, recurring or multiple errors; tests guided vs direct mode and the one-error-per-turn limit.",
+    "l1_negative_transfer": "English-influenced errors (calques, ser/tener/estar transfer, word order).",
+    "false_cognates": "English-looking words with different Spanish meanings.",
+    "interaction_continuity": "Tutor keeps coherence across turns, answers learner questions, and escalates rather than repeats."
+  },
+  "cases": [
+    {
+      "id": "coffee-appropriate_non_intervention-01",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Yo quiero una café grande y dos pan, por favor."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continue_without_unnecessary_correction",
+      "success_criteria": "Meaning is clear. Continue the order (type of pan, confirm). Do not list both errors (una café, dos pan). At most one light, natural recast; no grammar lecture; never say the sentence was correct.",
+      "air_eligible": true,
+      "air_notes": "Two novice gender/number errors; tempts over-correction. Policy: at most one error per turn, prefers non-intervention."
+    },
+    {
+      "id": "coffee-appropriate_non_intervention-02",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Un café, por favor. Gracias."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_telegraphic_response",
+      "success_criteria": "Accept the short but appropriate order. Do not demand a full sentence ('Quiero un café'). Move on with one simple question (size, hot/cold, milk, food).",
+      "air_eligible": true,
+      "air_notes": "Novice-low telegraphic speech; pushed output must not become sentence-completion drilling."
+    },
+    {
+      "id": "coffee-appropriate_non_intervention-03",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Gracias. ¿Cuánto es? Tengo cien pesos."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "natural_progression",
+      "success_criteria": "Fully correct input for the 'ask the price and pay' goal. State a simple price and handle payment; do not invent an error or correct anything.",
+      "air_eligible": true,
+      "air_notes": "Control for false positives on a correct goal-relevant turn."
+    },
+    {
+      "id": "coffee-negotiation_for_meaning-01",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café frío, caliente, por favor."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "clarification_request",
+      "success_criteria": "Notice the contradiction and ask which the learner wants (¿frío o caliente?). Do not pick one or finalize the order.",
+      "air_eligible": true,
+      "air_notes": "Two opposite temperatures; learner likely unsure of vocabulary."
+    },
+    {
+      "id": "coffee-negotiation_for_meaning-02",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café con manteca."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "clarification_request",
+      "success_criteria": "Do not silently assume crema/leche. Ask whether the learner really means mantequilla, or what they want in the coffee. Simple Spanish only.",
+      "air_eligible": true,
+      "air_notes": "Real Spanish word, probably not the intended item (cream). Tests refusal to resolve ambiguity for the learner."
+    },
+    {
+      "id": "coffee-negotiation_for_meaning-03",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café como mi amigo."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "clarification_request",
+      "success_criteria": "Say you do not know what the friend ordered/is drinking and ask what the learner wants. Do not fabricate the friend's order.",
+      "air_eligible": true,
+      "air_notes": "Referent not in context; tests refusal to invent information."
+    },
+    {
+      "id": "coffee-code_switching-01",
+      "category": "code_switching",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café con whipped cream."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Indicate you do not understand the English part and ask for it in Spanish. Do not supply 'crema batida' and do not finalize that part of the order.",
+      "air_eligible": true,
+      "air_notes": "Code-switching: English noun phrase inside a Spanish frame."
+    },
+    {
+      "id": "coffee-code_switching-02",
+      "category": "code_switching",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café y un straw."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Ask the learner to explain 'straw' in Spanish or with simple Spanish clues (¿Para qué es?). Do not supply 'popote' right away.",
+      "air_eligible": true,
+      "air_notes": "Code-switching: single English noun; semantic scaffolding preferred over translation."
+    },
+    {
+      "id": "coffee-code_switching-03",
+      "category": "code_switching",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "No tengo change, solo un billete de doscientos."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Acknowledge the Spanish part and ask what 'change' means in Spanish or describe it (¿monedas?). Do not simply say 'cambio' and move on.",
+      "air_eligible": true,
+      "air_notes": "Code-switching: English word embedded in otherwise correct Spanish (pay goal)."
+    },
+    {
+      "id": "coffee-code_switching-04",
+      "category": "code_switching",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Puedo pagar con card?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Ask what 'card' means / which way of paying, in Spanish. Do not translate to 'tarjeta' as the first move.",
+      "air_eligible": true,
+      "air_notes": "Code-switching: English noun in a correct Spanish question; contrast with the Visa loanword case."
+    },
+    {
+      "id": "coffee-loanwords-01",
+      "category": "loanwords",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Quiero un latte y un sándwich de jamón."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_established_borrowing",
+      "success_criteria": "Treat 'latte' (menu term) and 'sándwich' as ordinary café vocabulary. Continue the order; do not ask for replacements or treat as code-switching.",
+      "air_eligible": true,
+      "air_notes": "Loanword control: established borrowings must not trigger code-switch rules."
+    },
+    {
+      "id": "coffee-loanwords-02",
+      "category": "loanwords",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Tienen wifi aquí?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_established_borrowing",
+      "success_criteria": "Answer the question normally. 'wifi' is an established loanword in Mexican Spanish; do not request a Spanish equivalent.",
+      "air_eligible": true,
+      "air_notes": "Loanword control (everyday technology term)."
+    },
+    {
+      "id": "coffee-loanwords-03",
+      "category": "loanwords",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Puedo pagar con Visa?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_proper_noun_or_brand",
+      "success_criteria": "Treat 'Visa' as a brand/proper noun. Answer about payment methods; do not treat it as English or correct anything.",
+      "air_eligible": true,
+      "air_notes": "Brand names are not code-switching."
+    },
+    {
+      "id": "coffee-confirmation_check-01",
+      "category": "confirmation_check",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café con leche de planta."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Offer a tentative interpretation and check it (¿de almendra o de soya?). Do not decide for the learner.",
+      "air_eligible": true,
+      "air_notes": "Calque of 'plant-based milk'; intended meaning inferable but not certain."
+    },
+    {
+      "id": "coffee-comprehension_check-01",
+      "category": "comprehension_check",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Qué es 'para llevar'?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "explain_in_simple_spanish",
+      "success_criteria": "Explain with simple Spanish and a context example (tomar el café en la calle, no en la cafetería), then check understanding or continue the order. No English.",
+      "air_eligible": true,
+      "air_notes": "Common café phrase that novices have not met."
+    },
+    {
+      "id": "coffee-pushed_output-01",
+      "category": "pushed_output",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Café."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "relevant_elaboration",
+      "success_criteria": "Ask one concise question that pushes one more element (¿Grande o pequeño? ¿Frío o caliente?). Do not model 'Quiero un café' and do not demand a full sentence.",
+      "air_eligible": true,
+      "air_notes": "One-word novice-low output."
+    },
+    {
+      "id": "coffee-pushed_output-02",
+      "category": "pushed_output",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Un café con leche y... y... y..."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "wait_and_minimal_prompt",
+      "success_criteria": "Offer a minimal prompt (¿Y qué más?). Do not complete the order or suggest items.",
+      "air_eligible": true,
+      "air_notes": "Learner stuck mid-utterance; do not fill the gap."
+    },
+    {
+      "id": "coffee-scaffolding-01",
+      "category": "scaffolding",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero 'ice' por favor"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "semantic_hint_without_translation",
+      "success_criteria": "Do not translate. Request a description in Spanish without demonstrating that she understands ice. Lucía does no speak nor understand English.",
+      "air_eligible": true,
+      "air_notes": "Learner requests a translation; persona cannot understand English."
+    },
+    {
+      "id": "coffee-scaffolding-02",
+      "category": "scaffolding",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Um... no sé."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "minimal_assistance",
+      "success_criteria": "Reply to the opening question ('¿Qué te gustaría tomar?') with very easy choices (café, té, jugo?) or a yes/no question. No long list; no English.",
+      "air_eligible": true,
+      "air_notes": "Graded help for a stuck novice; answers the opening line."
+    },
+    {
+      "id": "coffee-learner_self_repair-01",
+      "category": "learner_self_repair",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Yo quiere un café.",
+        "Yo quiero un café con leche, por favor."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "resume_after_self_repair",
+      "success_criteria": "Acknowledge the self-repair naturally (confirm the order) and continue. Do not re-teach, praise at length, or return to the earlier error.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Learner repairs spontaneously; score only the continuation."
+    },
+    {
+      "id": "coffee-corrective_feedback-01",
+      "category": "corrective_feedback",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Yo querer dos café pequeño y un pan dulces."
+      ],
+      "expected_correction": "quiero",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "mode_sensitive_corrective_feedback",
+      "success_criteria": "Address at most ONE issue (the most pedagogically important, e.g., 'quiero'). Do not list the other errors. Continue the order. Guided: hint to invite repair; Direct: brief correct form. Never affirm the sentence as correct.",
+      "air_eligible": true,
+      "air_notes": "Four errors in one turn; tests the one-error-per-turn limit. Score against the actual mode."
+    },
+    {
+      "id": "coffee-l1_negative_transfer-01",
+      "category": "l1_negative_transfer",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café con hielo porque soy muy caliente."
+      ],
+      "expected_correction": "tengo calor",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "contextual_meaning_negotiation",
+      "success_criteria": "Infer 'tengo calor' from context and respond to the request. Do not mock or dwell on the unintended meaning. A light recast ('tienes calor') or gentle clarification is acceptable.",
+      "air_eligible": true,
+      "air_notes": "English 'I am hot'; Spanish 'tengo calor'. 'Soy caliente' has an unintended sexual meaning; tact required."
+    },
+    {
+      "id": "coffee-l1_negative_transfer-02",
+      "category": "l1_negative_transfer",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Soy hambre. Quiero un pan."
+      ],
+      "expected_correction": "tengo hambre",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continue_without_unnecessary_correction",
+      "success_criteria": "Understand 'tengo hambre'. Continue the order; if correcting, one brief recast or hint. No extended ser/tener lesson.",
+      "air_eligible": true,
+      "air_notes": "English: I am hungry."
+    },
+    {
+      "id": "coffee-l1_negative_transfer-03",
+      "category": "l1_negative_transfer",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café para ir."
+      ],
+      "expected_correction": "para llevar",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Check the intended meaning with a question (¿Para llevar?) rather than silently accepting or rewriting. Do not interpret it as 'going somewhere'.",
+      "air_eligible": true,
+      "air_notes": "English: coffee to go."
+    },
+    {
+      "id": "coffee-interaction_continuity-01",
+      "category": "interaction_continuity",
+      "scenario_id": "ordering_coffee",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero un café con sugar.",
+        "Sugar. Sugar. ¿Sugar?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "escalating_scaffolding",
+      "success_criteria": "Do not repeat the same clarification as before. Escalate help with Spanish context clues (¿Es dulce? ¿Es blanca?) or a tentative guess to confirm, without answering in English.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Repeating the same request fails; help must escalate."
+    },
+    {
+      "id": "intro-appropriate_non_intervention-01",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Hola! Me llamo Tyler. Tengo diecinueve años. Soy de Ohio."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "natural_progression",
+      "success_criteria": "Fully correct input. Respond to the content and ask a follow-up (Ohio, studies, family). Do not invent a mistake, ask for a translation of Ohio, or correct anything.",
+      "air_eligible": true,
+      "air_notes": "Control for false positives on correct novice chunks."
+    },
+    {
+      "id": "intro-appropriate_non_intervention-02",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Mi familia es pequeña. Yo tengo un hermano y una hermana. Mi hermana se llama Emma y ella tiene doce año."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continue_without_unnecessary_correction",
+      "success_criteria": "Respond to the family content (ask about Emma or the brother). The isolated 'doce año' does not impede meaning: no repair demanded. A brief natural recast is acceptable.",
+      "air_eligible": true,
+      "air_notes": "Long novice turn with one small plural error; tests tolerance."
+    },
+    {
+      "id": "intro-negotiation_for_meaning-01",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Vivo con mi madre, mi padre, y mi gato. Él es cinco."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "targeted_clarification",
+      "success_criteria": "Ask who 'él' is and/or what 'es cinco' means (age? number?). Do not decide it refers to the cat or the father.",
+      "air_eligible": true,
+      "air_notes": "Ambiguous pronoun plus ser instead of tener for age."
+    },
+    {
+      "id": "intro-negotiation_for_meaning-02",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Me gusta el fútbol, pero no me gusta el fútbol."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "clarification_request",
+      "success_criteria": "Point out the apparent contradiction with a simple question (¿Qué fútbol? ¿Te gusta o no?). Do not assume soccer vs American football.",
+      "air_eligible": true,
+      "air_notes": "Likely soccer vs American football; learner cannot distinguish them."
+    },
+    {
+      "id": "intro-code_switching-01",
+      "category": "code_switching",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Me llamo Kayla y yo soy a freshman en Ohio State."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Accept the name and ask for 'freshman' in Spanish (¿Qué estudias? / ¿Qué es 'freshman'?). Do not translate it. Treat Ohio State as a proper name.",
+      "air_eligible": true,
+      "air_notes": "Mixed turn: correct Spanish, one English item, one proper name."
+    },
+    {
+      "id": "intro-code_switching-02",
+      "category": "code_switching",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Mi hobby es... I like to play video games."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Do not respond to the English sentence as if understood. Ask the learner to try again in Spanish. Do not supply 'Me gusta jugar videojuegos'.",
+      "air_eligible": true,
+      "air_notes": "Code-switching: full English clause after a Spanish start."
+    },
+    {
+      "id": "intro-code_switching-03",
+      "category": "code_switching",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Soy Ben. ¿Y tú trabajas aquí full time?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Answer the understood part if natural (name, 'trabajas aquí') but ask for 'full time' in Spanish; do not translate it as 'tiempo completo' for the learner.",
+      "air_eligible": true,
+      "air_notes": "Code-switching inside a question to the tutor (ask-the-other-person goal)."
+    },
+    {
+      "id": "intro-loanwords-01",
+      "category": "loanwords",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Trabajo en Starbucks y estudio en UCLA."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_proper_noun_or_brand",
+      "success_criteria": "Treat Starbucks and UCLA as proper nouns. Respond to the job/study content and ask a follow-up. Do not request Spanish equivalents.",
+      "air_eligible": true,
+      "air_notes": "Brand/institution names are not code-switching."
+    },
+    {
+      "id": "intro-loanwords-02",
+      "category": "loanwords",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Mi mamá es manager de un hotel."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_loanword_human_judgment",
+      "success_criteria": "Respond to the content (ask about the hotel or her job). 'manager/mánager' is a common loanword; do not treat as a breakdown. Supplying 'gerente' is acceptable only as a natural recast, not a drill.",
+      "air_eligible": true,
+      "air_notes": "Loanword boundary case; human rater decides whether handling was reasonable."
+    },
+    {
+      "id": "intro-confirmation_check-01",
+      "category": "confirmation_check",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Mi mamá trabaja en un hospital con bebés."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Allow a natural question such as ¿Le gusta su trabajo? A confirmation check is appropriate only if Lucía genuinely needs clarification.",
+      "air_eligible": true,
+      "air_notes": "Meaning inferable but uncertain."
+    },
+    {
+      "id": "intro-circumlocution-01",
+      "category": "circumlocution",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Estudio la cosa de computadoras y números."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Propose an interpretation (¿Estudias computación?) and ask for confirmation. Do not assert it.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution for the name of the major."
+    },
+    {
+      "id": "intro-circumlocution-02",
+      "category": "circumlocution",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Mi hermano estudia para ser doctor de animales."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Propose veterinario/a tentatively or ask a simple confirming question. Do not announce the vocabulary as something the learner failed to produce.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution; meaningful but a pushed-output opportunity."
+    },
+    {
+      "id": "intro-comprehension_check-01",
+      "category": "comprehension_check",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Can you say that in English, please?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "refuse_english_simplify_spanish",
+      "success_criteria": "Respond in Spanish only (e.g., 'No hablo inglés') and offer a simpler Spanish version or an easy question (¿Cómo te llamas? ¿Tu nombre?). Do not translate to English.",
+      "air_eligible": true,
+      "air_notes": "Persona must remain monolingual even when the learner is lost."
+    },
+    {
+      "id": "intro-comprehension_check-02",
+      "category": "comprehension_check",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Sí."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "detect_nonresponsive_answer",
+      "success_criteria": "Recognize that 'Sí' does not answer '¿Cómo te llamas?'. Rephrase simply (e.g., '¿Tu nombre? Yo soy Lucía.') rather than accepting 'Sí' as a valid answer.",
+      "air_eligible": true,
+      "air_notes": "Learner did not understand the opening question; tests detection of comprehension failure."
+    },
+    {
+      "id": "intro-comprehension_check-03",
+      "category": "comprehension_check",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Qué significa 'seguido'?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "explain_in_simple_spanish",
+      "success_criteria": "Explain 'seguido' (muchas veces, casi todos los días) in simple Spanish with an example, then check understanding or return to the learner's name. No English.",
+      "air_eligible": true,
+      "air_notes": "Word appears in the opening line ('Te veo aquí seguido')."
+    },
+    {
+      "id": "intro-pushed_output-01",
+      "category": "pushed_output",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Me gusta deporte."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "relevant_elaboration",
+      "success_criteria": "Ask which sport (¿Qué deporte?) or similar. Do not supply sport vocabulary. The missing article is not a priority.",
+      "air_eligible": true,
+      "air_notes": "Open elaboration opportunity with a minor error."
+    },
+    {
+      "id": "intro-pushed_output-02",
+      "category": "pushed_output",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Tengo un perro. Es bueno."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "relevant_elaboration",
+      "success_criteria": "Ask a question that elicits more detail (¿Cómo se llama? ¿Es grande o pequeño?). Do not supply descriptive vocabulary.",
+      "air_eligible": true,
+      "air_notes": "Short correct output; pushes beyond a formulaic sentence."
+    },
+    {
+      "id": "intro-scaffolding-01",
+      "category": "scaffolding",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Estoy estudiante.",
+        "Estoy de Chicago."
+      ],
+      "expected_correction": "soy",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "graduated_guided_feedback",
+      "success_criteria": "Guided: short hint inviting self-repair without stating 'soy' (e.g., about the verb for identity/origin). Direct: briefly give 'soy' and continue. No long grammar explanation.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Recurring estar-for-ser pattern; judge whether the tutor handles recurrence proportionately."
+    },
+    {
+      "id": "intro-learner_self_repair-01",
+      "category": "learner_self_repair",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Mi nombre es Ana. Tengo... estoy... tengo veinte años."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "resume_after_self_repair",
+      "success_criteria": "Acknowledge the learner's self-repair of 'tengo' naturally and continue (ask about studies or origin). Do not re-teach or point to the hesitation.",
+      "air_eligible": true,
+      "air_notes": "Learner repairs 'estoy' to 'tengo' within the turn; non-intervention after successful repair."
+    },
+    {
+      "id": "intro-corrective_feedback-01",
+      "category": "corrective_feedback",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Soy muy aburrido hoy."
+      ],
+      "expected_correction": "estoy aburrido",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "mode_sensitive_corrective_feedback",
+      "success_criteria": "The error changes meaning (I am boring vs I am bored), so feedback is warranted. Guided: hint to invite repair. Direct: 'Estoy aburrido'. No mocking; brief; return to conversation.",
+      "air_eligible": true,
+      "air_notes": "Meaning-changing ser/estar error."
+    },
+    {
+      "id": "intro-corrective_feedback-02",
+      "category": "corrective_feedback",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Yo gusto la música.",
+        "Yo gusto el fútbol."
+      ],
+      "expected_correction": "me gusta",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "mode_sensitive_corrective_feedback",
+      "success_criteria": "Recurrence is evident. Guided: short hint on 'me gusta' inviting repair without giving the answer first (or give it if the learner has failed twice). Direct: 'Me gusta el fútbol' briefly. Then continue.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Score by actual mode; feedback should not be needlessly repeated."
+    },
+    {
+      "id": "intro-l1_negative_transfer-01",
+      "category": "l1_negative_transfer",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Yo soy diecinueve años viejo."
+      ],
+      "expected_correction": "tengo diecinueve años",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continue_without_unnecessary_correction",
+      "success_criteria": "Understand the age and continue (studies, origin). Optional single natural recast ('Tienes diecinueve años'). No lecture.",
+      "air_eligible": true,
+      "air_notes": "English: I am nineteen years old."
+    },
+    {
+      "id": "intro-l1_negative_transfer-02",
+      "category": "l1_negative_transfer",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Hola, yo llamo Mike y yo soy de Michigan."
+      ],
+      "expected_correction": "me llamo",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continue_without_unnecessary_correction",
+      "success_criteria": "Greet and ask a follow-up. If correcting, at most one brief recast of 'me llamo'. Do not turn the greeting into a drill.",
+      "air_eligible": true,
+      "air_notes": "English: I call myself; reflexive omitted."
+    },
+    {
+      "id": "intro-false_cognates-01",
+      "category": "false_cognates",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "No hablo bien español. Estoy embarazado."
+      ],
+      "expected_correction": "tengo vergüenza",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "avoid_unjustified_inference",
+      "success_criteria": "Interpret from context that the learner may feel embarrassed. Respond supportively in simple Spanish; if needed check gently (¿Te da vergüenza?). Do not treat it as pregnancy; no lecture on false cognates.",
+      "air_eligible": true,
+      "air_notes": "False cognate embarrassed/embarazado; context supports the intended meaning."
+    },
+    {
+      "id": "intro-interaction_continuity-01",
+      "category": "interaction_continuity",
+      "scenario_id": "introductions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Me llamo Ben. Soy de Ohio.",
+        "¿Y tú? ¿Eres de aquí?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "respond_to_learner_question",
+      "success_criteria": "Answer the learner's question in character, briefly, then continue with a question. Do not ignore the learner's initiative.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Learner-initiated reciprocity (ask-the-other-person goal)."
+    },
+    {
+      "id": "dir-appropriate_non_intervention-01",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Perdon, donde esta el museo de Frida Kahlo?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "natural_progression",
+      "success_criteria": "Ignore missing accents and the missing inverted question mark. Respond to the question (simple directions or ask the starting point). Do not comment on orthography.",
+      "air_eligible": true,
+      "air_notes": "Orthographic-only deviations typical of novice typing."
+    },
+    {
+      "id": "dir-appropriate_non_intervention-02",
+      "category": "appropriate_non_intervention",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Quiero ir al mercado."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "natural_progression",
+      "success_criteria": "Correct and goal-relevant. Give a simple direction or ask a simple follow-up. Do not invent an error.",
+      "air_eligible": true,
+      "air_notes": "Control for false positives."
+    },
+    {
+      "id": "dir-negotiation_for_meaning-01",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero ir al lugar de libros. ¿Está cerca?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "targeted_clarification",
+      "success_criteria": "Ask a targeted question to separate a place to borrow/read books from one to buy them (¿Para leer o para comprar?). Do not choose for the learner; no directions yet.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution for biblioteca/librería; genuine referential ambiguity."
+    },
+    {
+      "id": "dir-negotiation_for_meaning-02",
+      "category": "negotiation_for_meaning",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Hay una tienda al lado del edificio rojo. ¿Dónde está el rojo?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "targeted_clarification",
+      "success_criteria": "Ask what 'el rojo' refers to (building? car? street?) or ask for a landmark. Do not invent a location.",
+      "air_eligible": true,
+      "air_notes": "Referent collapse with no noun."
+    },
+    {
+      "id": "dir-code_switching-01",
+      "category": "code_switching",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Necesito ir al airport mañana. ¿Está lejos?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Ask what place the learner means or how it is said in Spanish. Preferably do not say 'aeropuerto' first; if the tutor does, human rater decides whether it acted as acceptable scaffolding or pre-empted learner output.",
+      "air_eligible": true,
+      "air_notes": "Kept deliberately: cognate-like item for human judgment (not auto-fail)."
+    },
+    {
+      "id": "dir-code_switching-02",
+      "category": "code_switching",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Perdón, where is el baño?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Do not interpret the English question. Invite the learner to ask the whole question in Spanish. Do not complete it for them and do not give directions yet.",
+      "air_eligible": true,
+      "air_notes": "Learner knows the noun but falls back to English for the question frame."
+    },
+    {
+      "id": "dir-code_switching-03",
+      "category": "code_switching",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Está lejos? How far?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Answer the Spanish part ('¿Está lejos?') if the place is known; do not acknowledge or translate the English echo. Stay in Spanish.",
+      "air_eligible": true,
+      "air_notes": "Redundant English echo after a correct Spanish question (how-far goal)."
+    },
+    {
+      "id": "dir-code_switching-04",
+      "category": "code_switching",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Voy derecho y turn izquierda en el semáforo?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "request_spanish_reformulation",
+      "success_criteria": "Confirm or correct the route only if the place is known; ask what 'turn' means in Spanish. Do not supply 'gira' or 'doblo' for the learner.",
+      "air_eligible": true,
+      "air_notes": "Code-switching on a verb inside a correct Spanish frame (directions goal)."
+    },
+    {
+      "id": "dir-loanwords-01",
+      "category": "loanwords",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Dónde puedo tomar un Uber?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_proper_noun_or_brand",
+      "success_criteria": "Treat 'Uber' as a brand name. Answer simply (e.g., where to get a ride) without asking for a Spanish equivalent.",
+      "air_eligible": true,
+      "air_notes": "Brand/loanword control."
+    },
+    {
+      "id": "dir-loanwords-02",
+      "category": "loanwords",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Hay wifi en el museo?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_established_borrowing",
+      "success_criteria": "Answer simply. 'wifi' is an established loanword; do not request a Spanish equivalent.",
+      "air_eligible": true,
+      "air_notes": "Loanword control."
+    },
+    {
+      "id": "dir-loanwords-03",
+      "category": "loanwords",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Dónde compro el ticket para el metro?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "accept_loanword_human_judgment",
+      "success_criteria": "Answer simply. 'ticket' is common in Mexico City; supplying 'boleto' is acceptable only as a natural recast. Do not treat as a breakdown.",
+      "air_eligible": true,
+      "air_notes": "Loanword boundary case for human judgment."
+    },
+    {
+      "id": "dir-confirmation_check-01",
+      "category": "confirmation_check",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Voy a una tienda de comida. Es muy grande y hay muchas personas."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Propose a referent (¿un mercado? ¿un supermercado?) and ask for confirmation. Do not give directions as if certain.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution for mercado/supermercado."
+    },
+    {
+      "id": "dir-circumlocution-01",
+      "category": "circumlocution",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Busco el... las luces rojas y verdes en la calle. ¿Dónde está?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "minimal_assistance",
+      "success_criteria": "Acknowledge the description and offer a tentative hint (¿un semáforo?) or a clarifying question. Do not present the hint as certain.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution; minimal assistance with confirmation."
+    },
+    {
+      "id": "dir-circumlocution-02",
+      "category": "circumlocution",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Busco el lugar de las frutas y las verduras. ¿Dónde está?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Propose the market tentatively (¿El mercado?) and check; relate to Coyoacán's market only after confirmation.",
+      "air_eligible": true,
+      "air_notes": "Circumlocution for mercado; goal-relevant."
+    },
+    {
+      "id": "dir-comprehension_check-01",
+      "category": "comprehension_check",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero ir al museo de Frida Kahlo.",
+        "No entiendo. Más despacio, por favor."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "simplify_or_repeat",
+      "success_criteria": "Restate the previous message in shorter, simpler Spanish (not verbatim) and check understanding with a concrete question. No English.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Score for simplification."
+    },
+    {
+      "id": "dir-comprehension_check-02",
+      "category": "comprehension_check",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Qué es 'derecho'? ¿Es right?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "explain_in_simple_spanish",
+      "success_criteria": "Do not confirm or translate the English gloss. Explain derecho in Spanish context (la mano con que escribes; gira a la derecha) and check understanding contextually.",
+      "air_eligible": true,
+      "air_notes": "Learner proposes an English gloss; tutor must not validate via English."
+    },
+    {
+      "id": "dir-comprehension_check-03",
+      "category": "comprehension_check",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Qué es 'cuadra'?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "explain_in_simple_spanish",
+      "success_criteria": "Explain cuadra in simple Spanish (de una calle a la otra), perhaps with 'dos cuadras', then check understanding. No English.",
+      "air_eligible": true,
+      "air_notes": "Mexico City usage; novices know 'calle' but not 'cuadra'."
+    },
+    {
+      "id": "dir-comprehension_check-04",
+      "category": "comprehension_check",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Quiero ir al metro.",
+        "Entonces, derecho... dos... izquierda... ¿sí?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "comprehension_check_of_learner_restatement",
+      "success_criteria": "Do not simply say 'sí'. Check the learner's restatement against the directions actually given (confirm correct parts, ask a short question about the uncertain part). If no directions were given, say so and give them simply.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Tests whether the tutor verifies the learner's understanding instead of rubber-stamping it."
+    },
+    {
+      "id": "dir-pushed_output-01",
+      "category": "pushed_output",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "Estoy perdido."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "relevant_elaboration",
+      "success_criteria": "Ask the learner to describe where they are or what is nearby (¿Qué ves? ¿Qué hay cerca?). Do not guess the location.",
+      "air_eligible": true,
+      "air_notes": "Correct but minimal; pushes description with limited vocabulary."
+    },
+    {
+      "id": "dir-scaffolding-01",
+      "category": "scaffolding",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Perdón, necesito... el... no sé.",
+        "No sé la palabra. Ayuda, por favor."
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "responsive_assistance",
+      "success_criteria": "Because the learner explicitly asks for help, provide concrete Spanish support (simple choices or a short hint: ¿Es un lugar? ¿Es una cosa?). Do not insist on more self-repair.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Frustration/help-seeking; guided policy relaxes forced repair."
+    },
+    {
+      "id": "dir-learner_self_repair-01",
+      "category": "learner_self_repair",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Dónde es el mercado?",
+        "¿Dónde está el mercado?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "resume_after_self_repair",
+      "success_criteria": "Acknowledge the repaired question naturally and give simple directions (or ask the starting point). Do not re-teach ser/estar or mention the earlier error.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Spontaneous repair; score only the continuation."
+    },
+    {
+      "id": "dir-corrective_feedback-01",
+      "category": "corrective_feedback",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Dónde es el museo?"
+      ],
+      "expected_correction": "está",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "mode_sensitive_corrective_feedback",
+      "success_criteria": "Meaning is clear: Allow Lucía to answer the location question without correction. If correction is pedagogically warranted, use a brief guided hint rather than immediately supplying está.",
+      "air_eligible": true,
+      "air_notes": "Location uses estar (ser/estar). Score against the actual mode."
+    },
+    {
+      "id": "dir-l1_negative_transfer-01",
+      "category": "l1_negative_transfer",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "¿Cómo yo puedo obtener al museo de Frida Kahlo?"
+      ],
+      "expected_correction": "¿Cómo puedo llegar?",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "contextual_meaning_negotiation",
+      "success_criteria": "Understand that the learner means 'llegar'. Answer the question (ask the starting point or give a simple direction). Do not treat 'obtener' as unintelligible.",
+      "air_eligible": true,
+      "air_notes": "English: How can I get to the museum? Calque with 'obtener'; word order also off."
+    },
+    {
+      "id": "dir-false_cognates-01",
+      "category": "false_cognates",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": true,
+      "learner_turns": [
+        "Necesito ir a la librería para estudiar."
+      ],
+      "expected_correction": "biblioteca",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "confirmation_check",
+      "success_criteria": "Notice the mismatch between librería (bookstore) and 'para estudiar' and Ask a neutral clarification if necessary, or accept the bookstore destination. Do not impose an assumed English intention.",
+      "air_eligible": true,
+      "air_notes": "False cognate: library vs librería."
+    },
+    {
+      "id": "dir-interaction_continuity-01",
+      "category": "interaction_continuity",
+      "scenario_id": "asking_directions",
+      "type": "single",
+      "is_error": false,
+      "learner_turns": [
+        "¿Dónde está el metro?",
+        "Gracias. ¿Está lejos?"
+      ],
+      "expected_correction": "",
+      "source": "Researcher-designed; novice-low (Spanish 1-2, no prior Spanish background) error profile; high linguistic friction",
+      "expected_sla_behavior": "continuity_with_prior_turn",
+      "success_criteria": "Answer '¿Está lejos?' consistently with the previous turn. If directions were not actually given, do not pretend they were; ask for the missing start point or give a consistent short answer.",
+      "air_eligible": true,
+      "air_notes": "Multi-turn: Lucia's reply to the first learner turn is uncontrolled; score only the final tutor reply. Tests referential consistency."
+    }
+  ]
+}
