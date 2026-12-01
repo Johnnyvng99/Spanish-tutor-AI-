@@ -4,7 +4,7 @@ All tutor logic lives in the `tutor/` package (start with tutor/session.py).
 This file only handles layout, so the frontend can be restyled or rebuilt
 freely. See docs/HANDOFF.md, "Frontend".
 
-Run:  streamlit run app.py
+Run: streamlit run app.py
 """
 
 import streamlit as st
@@ -15,11 +15,12 @@ from tutor.prompts import CORRECTION_MODES
 from tutor.scenarios import SCENARIOS
 from tutor.session import SessionOverError, TutorSession
 from tutor.speech import text_to_speech
-from login import logout_button, require_login  # NEW
+from login import logout_button, require_login
+from history import save_conversation, show_history_page  # NEW
 
 st.set_page_config(page_title="Spanish Tutor", page_icon="💬")
 
-#login info
+# Show the login screen until the user logs in
 username = require_login()
 
 
@@ -29,14 +30,26 @@ def speak(spanish_text: str) -> bytes:
     return text_to_speech(spanish_text)
 
 
-# ---------------------------------------------------------------- sidebar: settings
+# ---------------------------------------------------------------- NEW: sidebar menu
+
+PRACTICE_PAGE = "💬 Practice"
+HISTORY_PAGE = "📜 My conversations"
 
 with st.sidebar:
-    #login info
     st.write(f"👤 Logged in as **{username}**")
     logout_button()
     st.divider()
+    page = st.radio("Menu", [PRACTICE_PAGE, HISTORY_PAGE], label_visibility="collapsed")
+    st.divider()
 
+# NEW: the history page is a separate screen, so stop after showing it
+if page == HISTORY_PAGE:
+    show_history_page(username)
+    st.stop()
+
+# ---------------------------------------------------------------- sidebar: settings
+
+with st.sidebar:
     st.header("Settings")
     scenario_id = st.selectbox(
         "Scenario",
@@ -59,12 +72,10 @@ if not config.get_api_key():
 settings = (scenario_id, mode, show_english)
 if start_new or "session" not in st.session_state or st.session_state.get("settings") != settings:
     # Changing a setting starts a fresh conversation (the system prompt changes).
-    if "session" in st.session_state and len(st.session_state.session.messages) > 1:
-        st.session_state.session.save()
+    # CHANGED: no save here anymore. Conversations are saved after every reply.
     st.session_state.session = TutorSession(scenario_id=scenario_id, mode=mode, show_english=show_english)
     st.session_state.settings = settings
     st.session_state.autoplay_index = None
-    st.session_state.saved = False
 
 session: TutorSession = st.session_state.session
 
@@ -103,9 +114,7 @@ st.session_state.autoplay_index = None
 # ---------------------------------------------------------------- input
 
 if session.is_over:
-    if not st.session_state.saved:
-        st.session_state.session.save()
-        st.session_state.saved = True
+    # CHANGED: already saved after the last reply, so no save needed here
     st.info("⏱️ Time's up! Nice work. Start a new conversation from the sidebar.")
     st.stop()
 
@@ -121,7 +130,9 @@ if user_input:
                     st.stop()
             elif user_input.text.strip():
                 session.send_text(user_input.text)
-        st.session_state.autoplay_index = len(session.messages) - 1
+            st.session_state.autoplay_index = len(session.messages) - 1
+        # NEW: save after every reply, so closing the tab doesn't lose anything
+        save_conversation(session, username)
     except MissingApiKeyError as e:
         st.error(str(e))
     except ModelBusyError:

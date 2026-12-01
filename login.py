@@ -201,10 +201,10 @@ def require_login() -> str:
 
 
 def logout_button() -> None:
-    """Show a 'Log out' button. Saves the current conversation first."""
+    """Show a 'Log out' button.
+
+    CHANGED: no save here anymore. history.py saves after every reply.
+    """
     if st.button("Log out", use_container_width=True):
-        current_session = st.session_state.get("session")
-        if current_session is not None and len(current_session.messages) > 1:
-            current_session.save()
         st.session_state.clear()  # forget the user and their conversation
         st.rerun()
