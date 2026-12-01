@@ -15,8 +15,12 @@ from tutor.prompts import CORRECTION_MODES
 from tutor.scenarios import SCENARIOS
 from tutor.session import SessionOverError, TutorSession
 from tutor.speech import text_to_speech
+from login import logout_button, require_login  # NEW
 
 st.set_page_config(page_title="Spanish Tutor", page_icon="💬")
+
+#login info
+username = require_login()
 
 
 @st.cache_data(show_spinner=False, max_entries=200)
@@ -28,6 +32,11 @@ def speak(spanish_text: str) -> bytes:
 # ---------------------------------------------------------------- sidebar: settings
 
 with st.sidebar:
+    #login info
+    st.write(f"👤 Logged in as **{username}**")
+    logout_button()
+    st.divider()
+
     st.header("Settings")
     scenario_id = st.selectbox(
         "Scenario",
