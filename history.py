@@ -13,14 +13,21 @@ go to the local files above. See database.py.
 """
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
 
-from database import CONVERSATIONS_TABLE, get_database  # NEW
+from database import CONVERSATIONS_TABLE, get_database
 from tutor import config
+from tutor.prompts import CORRECTION_MODES, PROMPT_VERSIONS
 from tutor.scenarios import SCENARIOS
+from tutor.session import Message, TutorSession
+
+# NEW: sidebar page names (app.py imports these, so both files use the same text)
+PRACTICE_PAGE = "💬 Practice"
+HISTORY_PAGE = "📜 My conversations"
 
 
 # ---------------------------------------------------------------- saving / loading
@@ -86,6 +93,62 @@ def load_conversations(username: str) -> list[dict]:
     return conversations
 
 
+# ---------------------------------------------------------------- NEW: continue a conversation
+
+def can_continue(convo: dict) -> bool:
+    """Only conversations whose scenario and correction style still exist."""
+    return convo.get("scenario_id") in SCENARIOS and convo.get("mode") in CORRECTION_MODES
+
+
+def rebuild_session(convo: dict) -> TutorSession:
+    """Turn a saved conversation back into a live TutorSession."""
+    prompt_version = convo.get("prompt_version")
+    if prompt_version not in PROMPT_VERSIONS:
+        prompt_version = config.DEFAULT_PROMPT_VERSION
+
+    session = TutorSession(
+        scenario_id=convo["scenario_id"],
+        mode=convo["mode"],
+        show_english=convo.get("show_english", True),
+        prompt_version=prompt_version,
+    )
+
+    # Same id, so new replies keep saving to the SAME record (not a new one)
+    session.id = convo["session_id"]
+
+    # Put the old messages back (saved as dicts, Message needs real objects)
+    session.messages = [Message(**msg) for msg in convo["messages"]]
+
+    # Keep the original start date, but give a fresh 5-minute timer from now:
+    # the time limit = time already passed + the normal limit.
+    original_start = datetime.fromisoformat(convo["started_at"]).timestamp()
+    session.started_at = original_start
+    if session.time_limit_seconds is not None:
+        time_already_passed = time.time() - original_start
+        session.time_limit_seconds = time_already_passed + config.SESSION_LIMIT_SECONDS
+
+    return session
+
+
+def _continue_conversation(convo: dict) -> None:
+    """Runs when 'Continue' is clicked (before the page reloads).
+
+    Loads the conversation and switches to the Practice page with the
+    sidebar settings matching this conversation.
+    """
+    session = rebuild_session(convo)
+    st.session_state.session = session
+    st.session_state.autoplay_index = None
+
+    # Make the sidebar settings match, so app.py doesn't start a new conversation
+    st.session_state.scenario_id = session.scenario.id
+    st.session_state.mode = session.mode
+    st.session_state.show_english = session.show_english
+    st.session_state.settings = (session.scenario.id, session.mode, session.show_english)
+
+    st.session_state.page = PRACTICE_PAGE  # switch to the Practice page
+
+
 # ---------------------------------------------------------------- page
 
 def _format_date(iso_text: str) -> str:
@@ -119,6 +182,16 @@ def show_history_page(username: str) -> None:
         )
         with st.expander(label):
             st.caption(f"Correction style: {convo.get('mode', '?')} · Partner: {convo.get('persona', '?')}")
+
+            # NEW: Continue button (key must be unique for each conversation)
+            if can_continue(convo):
+                st.button(
+                    "▶️ Continue this conversation",
+                    key=f"continue_{convo['session_id']}",
+                    on_click=_continue_conversation,
+                    args=(convo,),
+                    type="primary",
+                )
 
             # Same bubble style as the Practice page
             for msg in messages:

@@ -16,7 +16,7 @@ from tutor.scenarios import SCENARIOS
 from tutor.session import SessionOverError, TutorSession
 from tutor.speech import text_to_speech
 from login import logout_button, require_login
-from history import save_conversation, show_history_page  # NEW
+from history import HISTORY_PAGE, PRACTICE_PAGE, save_conversation, show_history_page  # CHANGED
 
 st.set_page_config(page_title="Spanish Tutor", page_icon="💬")
 
@@ -30,24 +30,26 @@ def speak(spanish_text: str) -> bytes:
     return text_to_speech(spanish_text)
 
 
-# ---------------------------------------------------------------- NEW: sidebar menu
-
-PRACTICE_PAGE = "💬 Practice"
-HISTORY_PAGE = "📜 My conversations"
+# ---------------------------------------------------------------- sidebar menu
+# (PRACTICE_PAGE and HISTORY_PAGE come from history.py)
 
 with st.sidebar:
     st.write(f"👤 Logged in as **{username}**")
     logout_button()
     st.divider()
-    page = st.radio("Menu", [PRACTICE_PAGE, HISTORY_PAGE], label_visibility="collapsed")
+    # CHANGED: key="page" lets the Continue button switch pages
+    page = st.radio("Menu", [PRACTICE_PAGE, HISTORY_PAGE], label_visibility="collapsed", key="page")
     st.divider()
 
-# NEW: the history page is a separate screen, so stop after showing it
+# The history page is a separate screen, so stop after showing it
 if page == HISTORY_PAGE:
     show_history_page(username)
     st.stop()
 
 # ---------------------------------------------------------------- sidebar: settings
+
+# CHANGED: each setting has a key, so Continue can set them to match the old conversation
+st.session_state.setdefault("show_english", True)  # NEW: English on by default (set here, not in the toggle)
 
 with st.sidebar:
     st.header("Settings")
@@ -55,13 +57,15 @@ with st.sidebar:
         "Scenario",
         options=list(SCENARIOS),
         format_func=lambda sid: SCENARIOS[sid].title,
+        key="scenario_id",
     )
     mode = st.radio(
         "Correction style",
         CORRECTION_MODES,
         format_func={"guided": "Guided (hints first)", "direct": "Direct (show answer)"}.get,
+        key="mode",
     )
-    show_english = st.toggle("Show English translation", value=True)
+    show_english = st.toggle("Show English translation", key="show_english")
     voice_replies = st.toggle("Speak Lucía's replies", value=True)
     start_new = st.button("Start new conversation", type="primary", use_container_width=True)
 
