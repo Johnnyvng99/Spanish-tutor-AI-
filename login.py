@@ -10,9 +10,10 @@ Three ways in:
 3. The "Testing mode" button: logs in as "tester" with no password.
    Hide it with ALLOW_TESTING_MODE=false in .env (do this on Render).
 
-Note: Render's free disk is wiped on every redeploy/restart, so accounts
-in users.json disappear there. Fine for local testing; move to a database
-(e.g. Supabase) before teachers use it.
+Where self-created accounts are stored:
+- Supabase table "app_users" if SUPABASE_URL / SUPABASE_SECRET_KEY are in .env
+  (survives Render redeploys)
+- otherwise data/users.json (local testing only; Render wipes it)
 """
 
 import hashlib
@@ -25,19 +26,20 @@ from pathlib import Path
 
 import streamlit as st
 
+from database import USERS_TABLE, get_database  # NEW
 from tutor import config  # noqa: F401  (importing config loads the .env file)
 
 # Name used when someone clicks "Testing mode"
 TESTER_USERNAME = "tester"
 
-# NEW: where self-created accounts are saved (can be changed in .env)
+# Where self-created accounts are saved when Supabase isn't set up
 USERS_FILE = Path(os.environ.get("USERS_FILE", "data/users.json"))
 
-# NEW: sign-up rules
+# Sign-up rules
 USERNAME_PATTERN = re.compile(r"^[a-z0-9_]{3,20}$")  # 3-20 letters, numbers or _
 MIN_PASSWORD_LENGTH = 6
 
-# NEW: how many times the password is scrambled. Higher = harder to crack.
+# How many times the password is scrambled. Higher = harder to crack.
 HASH_ITERATIONS = 200_000
 
 
@@ -59,7 +61,7 @@ def load_team_users() -> dict[str, str]:
     return users
 
 
-# ---------------------------------------------------------------- NEW: password hashing
+# ---------------------------------------------------------------- password hashing
 
 def hash_password(password: str) -> dict:
     """Scramble a password so the real one is never saved.
@@ -78,7 +80,8 @@ def check_password(password: str, saved: dict) -> bool:
     return hmac.compare_digest(hashed.hex(), saved["hash"])
 
 
-# ---------------------------------------------------------------- NEW: users.json
+# ---------------------------------------------------------------- saved accounts
+# CHANGED: uses Supabase when it's set up, otherwise data/users.json
 
 def load_saved_users() -> dict[str, dict]:
     """Read data/users.json. Returns {} if the file doesn't exist yet."""
@@ -87,10 +90,28 @@ def load_saved_users() -> dict[str, dict]:
     return json.loads(USERS_FILE.read_text(encoding="utf-8"))
 
 
+def get_saved_user(username: str) -> dict | None:
+    """NEW: return {"salt": ..., "hash": ...} for one account, or None."""
+    database = get_database()
+    if database is not None:
+        rows = database.table(USERS_TABLE).select("salt, hash").eq("username", username).execute().data
+        return rows[0] if rows else None
+    return load_saved_users().get(username)
+
+
 def save_new_user(username: str, password: str) -> None:
-    """Add one account to data/users.json."""
+    """Store one new account (password is hashed first)."""
+    hashed = hash_password(password)
+
+    # NEW: Supabase
+    database = get_database()
+    if database is not None:
+        database.table(USERS_TABLE).insert({"username": username, **hashed}).execute()
+        return
+
+    # Local file (no Supabase)
     users = load_saved_users()
-    users[username] = hash_password(password)
+    users[username] = hashed
     USERS_FILE.parent.mkdir(parents=True, exist_ok=True)  # create data/ if needed
     USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
 
@@ -99,18 +120,18 @@ def username_taken(username: str) -> bool:
     return (
         username == TESTER_USERNAME
         or username in load_team_users()
-        or username in load_saved_users()
+        or get_saved_user(username) is not None  # CHANGED
     )
 
 
 def password_is_correct(username: str, password: str) -> bool:
-    """Check team accounts (.env) first, then self-created ones (users.json)."""
+    """Check team accounts (.env) first, then self-created ones."""
     team_users = load_team_users()
     if username in team_users:
         return hmac.compare_digest(password, team_users[username])
-    saved_users = load_saved_users()
-    if username in saved_users:
-        return check_password(password, saved_users[username])
+    saved_user = get_saved_user(username)  # CHANGED
+    if saved_user is not None:
+        return check_password(password, saved_user)
     return False
 
 
@@ -159,7 +180,7 @@ def _login_tab() -> None:
 
 
 def _create_account_tab() -> None:
-    """NEW: sign-up form. Saves to data/users.json, then logs the user in."""
+    """Sign-up form. Saves the account, then logs the user in."""
     with st.form("signup_form"):
         username = st.text_input("Choose a username", help="3-20 characters: letters, numbers or _")
         password = st.text_input("Choose a password", type="password",
@@ -190,7 +211,7 @@ def require_login() -> str:
     st.title("💬 Spanish Tutor")
     st.write("Practice Spanish conversation with Lucía. Log in or create an account to start.")
 
-    # NEW: two tabs on the same page
+    # Two tabs on the same page
     login_tab, signup_tab = st.tabs(["Log in", "Create account"])
     with login_tab:
         _login_tab()
@@ -201,10 +222,7 @@ def require_login() -> str:
 
 
 def logout_button() -> None:
-    """Show a 'Log out' button.
-
-    CHANGED: no save here anymore. history.py saves after every reply.
-    """
+    """Show a 'Log out' button. history.py saves after every reply."""
     if st.button("Log out", use_container_width=True):
         st.session_state.clear()  # forget the user and their conversation
         st.rerun()

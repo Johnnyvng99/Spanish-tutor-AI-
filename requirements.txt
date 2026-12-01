@@ -3,3 +3,4 @@ google-genai>=1.50
 gTTS>=2.5
 python-dotenv>=1.0
 pytest>=8.0
+supabase>=2.0

@@ -1,4 +1,4 @@
-"""Conversation history: saving and viewing a user's past conversations (NEW FILE).
+"""Conversation history: saving and viewing a user's past conversations.
 
 Each conversation is saved as:
 
@@ -7,17 +7,18 @@ Each conversation is saved as:
 It's saved after EVERY reply (the same file is overwritten), so nothing is
 lost if the user just closes the tab. data/ is git-ignored.
 
-Note: Render's free disk is wiped on every redeploy/restart, so this history
-only lasts until then. Moving to a database (e.g. Supabase) fixes that later;
-only the save/load functions in this file would need to change.
+CHANGED: if Supabase is set up in .env, conversations go to the
+"conversations" table instead (survives Render redeploys). Otherwise they
+go to the local files above. See database.py.
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
 
+from database import CONVERSATIONS_TABLE, get_database  # NEW
 from tutor import config
 from tutor.scenarios import SCENARIOS
 
@@ -30,19 +31,46 @@ def user_folder(username: str) -> Path:
 
 
 def save_conversation(session, username: str) -> None:
-    """Save (or overwrite) this conversation in the user's folder."""
+    """Save (or overwrite) this conversation."""
+    conversation = session.to_dict()
+    conversation["username"] = username  # so the record says who it belongs to
+
+    # NEW: Supabase. upsert = insert, or update if this id already exists
+    database = get_database()
+    if database is not None:
+        database.table(CONVERSATIONS_TABLE).upsert({
+            "id": session.id,
+            "username": username,
+            "scenario_id": conversation["scenario_id"],
+            "started_at": conversation["started_at"],
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "data": conversation,  # the whole conversation as JSON
+        }).execute()
+        return
+
+    # Local files (no Supabase)
     folder = user_folder(username)
     folder.mkdir(parents=True, exist_ok=True)  # create the folder if needed
-
-    conversation = session.to_dict()
-    conversation["username"] = username  # so the file says who it belongs to
-
     file = folder / f"{session.id}.json"
     file.write_text(json.dumps(conversation, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def load_conversations(username: str) -> list[dict]:
     """Return all of a user's saved conversations, newest first."""
+    # NEW: Supabase
+    database = get_database()
+    if database is not None:
+        rows = (
+            database.table(CONVERSATIONS_TABLE)
+            .select("data")
+            .eq("username", username)
+            .order("started_at", desc=True)
+            .execute()
+            .data
+        )
+        return [row["data"] for row in rows]
+
+    # Local files (no Supabase)
     folder = user_folder(username)
     if not folder.exists():
         return []
